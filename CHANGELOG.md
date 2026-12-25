@@ -1,5 +1,9 @@
 # Changelog
 
+### 0.7.1 (2026-12-25)
+
+- update "voku/simple-php-code-parser" to "^0.22"
+
 ### 0.7.0 (2026-04-24)
 
 - add support for properties documentation (`__properties_list__` / `__properties_index__` template placeholders)
