@@ -1,6 +1,6 @@
 # Changelog
 
-### Unreleased
+### 0.7.2 (2026-12-25)
 
 - fix: keep the description of a return value or a property whose type is a class, for example `@return \ArrayIterator <p>An iterator.</p>` (lost since 0.7.0)
 - fix: class names and template types in parameters no longer get a leading backslash (`\T $value` is `T $value`), as it already was for return types
