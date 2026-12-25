@@ -1,5 +1,14 @@
 # Changelog
 
+### Unreleased
+
+- fix: keep the description of a return value or a property whose type is a class, for example `@return \ArrayIterator <p>An iterator.</p>` (lost since 0.7.0)
+- fix: class names and template types in parameters no longer get a leading backslash (`\T $value` is `T $value`), as it already was for return types
+- fix: signatures contain `&` and `...` for by-reference and variadic parameters, and no trailing `: ` if the return type is unknown
+- fix: the headings of the default templates are code spans, because GitHub removes generic types such as `list<string>` from a heading otherwise, so that the link from the index does not work either. The links stay the same
+- fix: throw an exception if no class is found or a class from `$useClasses` does not exist, instead of returning a README with raw placeholders
+- the exception for a missing placeholder contains the path of the base file instead of its content
+
 ### 0.7.1 (2026-12-25)
 
 - update "voku/simple-php-code-parser" to "^0.22"

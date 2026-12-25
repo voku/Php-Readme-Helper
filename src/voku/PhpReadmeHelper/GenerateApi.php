@@ -34,10 +34,12 @@ class GenerateApi
     public $hideTheFunctionIndex = false;
 
     /**
+     * The heading is a code span, because GitHub drops generic types such as "list<string>" as HTML otherwise.
+     *
      * @var string
      */
     public $templateMethod = <<<RAW
-## %name%
+## `%name%`
 <a href="#voku-php-readme-class-methods">↑</a>
 %description%
 
@@ -88,7 +90,7 @@ RAW;
      * @var string
      */
     public $templateProperty = <<<RAW
-## %name%
+## `%name%`
 <a href="#voku-php-readme-class-properties">↑</a>
 %description%
 
@@ -126,6 +128,10 @@ RAW;
             $phpFiles->getTraits()
         );
 
+        if ($phpClasses === []) {
+            throw new \Exception('No class found in: "' . $codePath . '"' . \implode("\n", ['', ...$phpFiles->getParseErrors()]));
+        }
+
         // fallback
         if ($useClasses === null) {
             $useClasses = [];
@@ -145,14 +151,18 @@ RAW;
         // -------------------------------------
 
         foreach ($useClasses as $useClass) {
+            if (!isset($phpClasses[$useClass])) {
+                throw new \Exception('Class "' . $useClass . '" not found in: "' . $codePath . '"');
+            }
+
             $functionListHelper = '__functions_list__' . $useClass . '__';
             if (\strpos($templateDocument, $functionListHelper) === false) {
-                throw new \Exception('missing string: "%' . $functionListHelper . '%" in "' . $templateDocument . '"');
+                throw new \Exception('missing string: "%' . $functionListHelper . '%" in "' . $baseDocFilePath . '"');
             }
 
             $functionIndexHelper = '__functions_index__' . $useClass . '__';
             if (\strpos($templateDocument, $functionIndexHelper) === false) {
-                throw new \Exception('missing string: "%' . $functionIndexHelper . '%" in "' . $templateDocument . '"');
+                throw new \Exception('missing string: "%' . $functionIndexHelper . '%" in "' . $baseDocFilePath . '"');
             }
 
             $phpClass = $phpClasses[$useClass];
@@ -181,7 +191,12 @@ RAW;
                 $returnInto = $this->getMethodReturn($method);
 
                 $methodModifiers = $method->is_static ? 'static ' : '';
-                $methodWithType = $methodModifiers . $method->name . '(' . \trim(\implode(', ', $paramsInfo['paramsTypes'])) . '): ' . $this->getSignatureReturnType($method);
+                $methodWithType = $methodModifiers . $method->name . '(' . \trim(\implode(', ', $paramsInfo['paramsTypes'])) . ')';
+
+                $signatureReturnType = $this->getSignatureReturnType($method);
+                if ($signatureReturnType !== '') {
+                    $methodWithType .= ': ' . $signatureReturnType;
+                }
 
                 // method --------------------------------------------------------------
 
@@ -290,9 +305,7 @@ RAW;
 
             $params[] = $paramsTemplate->format();
 
-            $paramsTypes[] = $type !== ''
-                ? $type . ' ' . '$' . $param->name
-                : '$' . $param->name;
+            $paramsTypes[] = $this->formatParamSignature($param, $type);
         }
 
         return ['params' => $params, 'paramsTypes' => $paramsTypes];
@@ -347,6 +360,13 @@ RAW;
         return $returnTemplate->format();
     }
 
+    private function formatParamSignature(PHPParameter $param, string $type): string
+    {
+        $variable = ($param->is_passed_by_ref ? '&' : '') . ($param->is_vararg ? '...' : '') . '$' . $param->name;
+
+        return \ltrim($this->removeLeadingBackslashes($type) . ' ' . $variable);
+    }
+
     private function formatParam(PHPParameter $param, string $type): string
     {
         $paramString = GenerateStringHelper::str_replace_beginning(
@@ -359,15 +379,11 @@ RAW;
             $paramString = $this->normalizeInlineWhitespace($paramString);
 
             if ($paramString !== '') {
-                return \trim($type . ' ' . $paramString);
+                return \trim($this->removeLeadingBackslashes($type) . ' ' . $paramString);
             }
         }
 
-        if ($type === '') {
-            return '$' . $param->name;
-        }
-
-        return $type . ' ' . '$' . $param->name;
+        return $this->formatParamSignature($param, $type);
     }
 
     private function formatReturn(PHPMethod $method): string
@@ -378,18 +394,19 @@ RAW;
             return '';
         }
 
-        $returnString = (string) $method->returnTypeFromPhpDocMaybeWithComment;
+        // The parser removes the leading backslash from the type, but not from the type with its description.
+        $returnString = \ltrim((string) $method->returnTypeFromPhpDocMaybeWithComment, '\\');
         $returnSuffix = GenerateStringHelper::str_replace_beginning($returnString, $type, '');
 
         if ($returnString !== '' && $returnSuffix !== $returnString) {
             $returnSuffix = $this->normalizeInlineWhitespace($returnSuffix);
 
             if ($returnSuffix !== '') {
-                return \trim($type . ' ' . $returnSuffix);
+                return \trim($this->removeLeadingBackslashes($type) . ' ' . $returnSuffix);
             }
         }
 
-        return $type;
+        return $this->removeLeadingBackslashes($type);
     }
 
     private function getPreferredParamType(PHPParameter $param): string
@@ -413,10 +430,12 @@ RAW;
     private function getSignatureReturnType(PHPMethod $method): string
     {
         /** @noinspection NestedTernaryOperatorInspection */
-        return $method->returnTypeFromPhpDoc
+        return $this->removeLeadingBackslashes(
+            $method->returnTypeFromPhpDoc
             ?: $method->returnType
             ?: $method->returnTypeFromPhpDocExtended
-            ?: '';
+            ?: ''
+        );
     }
 
     private function getPreferredPropertyType(PHPProperty $property): string
@@ -446,7 +465,7 @@ RAW;
         }
 
         if ($type !== '') {
-            $parts[] = $type;
+            $parts[] = $this->removeLeadingBackslashes($type);
         }
 
         $parts[] = '$' . $property->name;
@@ -458,7 +477,8 @@ RAW;
     {
         $fullDoc = (string) $property->typeFromPhpDocMaybeWithComment;
 
-        $suffix = GenerateStringHelper::str_replace_beginning($fullDoc, $type, '');
+        // The type itself can be from e.g. "@phpstan-var", which is written differently.
+        $suffix = GenerateStringHelper::str_replace_beginning($fullDoc, $property->typeFromPhpDoc ?: $type, '');
         if ($suffix === $fullDoc) {
             return '';
         }
@@ -487,6 +507,16 @@ RAW;
         }
 
         return \implode("\n", $cases);
+    }
+
+    /**
+     * The parser reads the types without the imports of the file, therefore even
+     * "Foo" or a template type such as "T" is "\Foo" or "\T" in a PHPDoc type.
+     */
+    private function removeLeadingBackslashes(string $type): string
+    {
+        // skip quoted strings and the separators within of a class name
+        return (string) \preg_replace('/(?:\'[^\']*\'|"[^"]*")(*SKIP)(*FAIL)|(?<![\w\\\\])\\\\(?=[a-z_\x80-\xff])/i', '', $type);
     }
 
     private function normalizeInlineWhitespace(string $value): string

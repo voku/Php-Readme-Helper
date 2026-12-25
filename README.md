@@ -43,7 +43,7 @@ Replace `ClassName` with the fully-qualified class name using backslashes, e.g. 
 
 <p id="voku-php-readme-class-methods"></p>
 
-#### generate(string $codePath, string $baseDocFilePath, string[]|null $useClasses): string
+#### `generate(string $codePath, string $baseDocFilePath, string[]|null $useClasses): string`
 <a href="#voku-php-readme-class-methods">↑</a>
 This method can generate API documentation with types from php code into your README file.
 

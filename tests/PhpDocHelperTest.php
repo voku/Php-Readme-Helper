@@ -53,7 +53,7 @@ Lorem ipsum dolor sit amet, consetetur ...
 </td><td><a href="#withoutreturntype-falseint">withoutReturnType</a>
 </td></tr></table>
 
-## withCallback(callable(string): string $callback): string
+## `withCallback(callable(string): string $callback): string`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -65,7 +65,7 @@ Lorem ipsum dolor sit amet, consetetur ...
 
 --------
 
-## static withEmptyParamTypePhpDoc(bool $parsedParamTag): array
+## `static withEmptyParamTypePhpDoc(bool $parsedParamTag): array`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -77,7 +77,7 @@ Lorem ipsum dolor sit amet, consetetur ...
 
 --------
 
-## withPhpDocParam(int[]|null $useRandInt): 
+## `withPhpDocParam(int[]|null $useRandInt)`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -89,7 +89,7 @@ Lorem ipsum dolor sit amet, consetetur ...
 
 --------
 
-## withPsalmPhpDocOnlyParam(?list<int> $useRandInt): 
+## `withPsalmPhpDocOnlyParam(?list<int> $useRandInt)`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -101,7 +101,7 @@ Lorem ipsum dolor sit amet, consetetur ...
 
 --------
 
-## withReturnType(): array<int, int>
+## `withReturnType(): array<int, int>`
 <a href="#voku-php-readme-class-methods">↑</a>
 this is a test
 
@@ -117,7 +117,7 @@ __nothing__
 
 --------
 
-## withoutPhpDocParam(bool $useRandInt): int[]|string[]|null
+## `withoutPhpDocParam(bool $useRandInt): int[]|string[]|null`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -129,7 +129,7 @@ __nothing__
 
 --------
 
-## withoutReturnType(): false|int
+## `withoutReturnType(): false|int`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -148,7 +148,7 @@ __nothing__
 </td><td><a href="#foo-bool">foo</a>
 </td></tr></table>
 
-## bar(bool $foo, null|string $foo2): bool
+## `bar(bool $foo, null|string $foo2): bool`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -161,7 +161,7 @@ __nothing__
 
 --------
 
-## foo(): bool
+## `foo(): bool`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -199,31 +199,31 @@ __nothing__
 </td></tr><tr><td><a href="#public-nullfloat-lall3">lall3</a>
 </td></tr></table>
 
-## public string $bar
+## `public string $bar`
 <a href="#voku-php-readme-class-properties">↑</a>
 
 
 --------
 
-## public int $foo
+## `public int $foo`
 <a href="#voku-php-readme-class-properties">↑</a>
 
 
 --------
 
-## public null|array<int, int> $lall1
+## `public null|array<int, int> $lall1`
 <a href="#voku-php-readme-class-properties">↑</a>
 
 
 --------
 
-## public float $lall2
+## `public float $lall2`
 <a href="#voku-php-readme-class-properties">↑</a>
 
 
 --------
 
-## public null|float $lall3
+## `public null|float $lall3`
 <a href="#voku-php-readme-class-properties">↑</a>
 
 
@@ -241,7 +241,7 @@ __nothing__
 </td><td><a href="#withoutreturntype-falseint">withoutReturnType</a>
 </td></tr></table>
 
-## withCallback(callable(string): string $callback): string
+## `withCallback(callable(string): string $callback): string`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -253,7 +253,7 @@ __nothing__
 
 --------
 
-## static withEmptyParamTypePhpDoc(bool $parsedParamTag): array
+## `static withEmptyParamTypePhpDoc(bool $parsedParamTag): array`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -265,7 +265,7 @@ __nothing__
 
 --------
 
-## withPhpDocParam(int[]|null $useRandInt): 
+## `withPhpDocParam(int[]|null $useRandInt)`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -277,7 +277,7 @@ __nothing__
 
 --------
 
-## withPsalmPhpDocOnlyParam(?list<int> $useRandInt): 
+## `withPsalmPhpDocOnlyParam(?list<int> $useRandInt)`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -289,7 +289,7 @@ __nothing__
 
 --------
 
-## withReturnType(): array<int, int>
+## `withReturnType(): array<int, int>`
 <a href="#voku-php-readme-class-methods">↑</a>
 this is a test
 
@@ -305,7 +305,7 @@ __nothing__
 
 --------
 
-## withoutPhpDocParam(bool $useRandInt): int[]|string[]|null
+## `withoutPhpDocParam(bool $useRandInt): int[]|string[]|null`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -317,7 +317,7 @@ __nothing__
 
 --------
 
-## withoutReturnType(): false|int
+## `withoutReturnType(): false|int`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -361,7 +361,7 @@ __nothing__
 </td><td><a href="#static-tryfromintstring-value-nullstatic">tryFrom</a>
 </td></tr></table>
 
-## static cases(): array
+## `static cases(): array`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -373,7 +373,7 @@ __nothing__
 
 --------
 
-## static from(int|string $value): static
+## `static from(int|string $value): static`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -385,7 +385,7 @@ __nothing__
 
 --------
 
-## label(): string
+## `label(): string`
 <a href="#voku-php-readme-class-methods">↑</a>
 Get the label for the enum case.
 
@@ -397,7 +397,7 @@ __nothing__
 
 --------
 
-## static tryFrom(int|string $value): null|static
+## `static tryFrom(int|string $value): null|static`
 <a href="#voku-php-readme-class-methods">↑</a>
 
 
@@ -708,5 +708,87 @@ __nothing__
         static::assertStringContainsString('- `BAZ`', $result);
         // And must NOT contain a '=' assignment.
         static::assertStringNotContainsString('FOO =', $result);
+    }
+
+    // -------------------------------------------------------------------------
+    // Types and signatures
+    // -------------------------------------------------------------------------
+
+    private function generateTypes(): string
+    {
+        return (new \voku\PhpReadmeHelper\GenerateApi())->generate(
+            __DIR__ . '/DummyTypes.php',
+            __DIR__ . '/fixtures/base_types.md',
+            [DummyTypes::class]
+        );
+    }
+
+    public function testDescriptionOfAClassTypeIsKept(): void
+    {
+        $result = $this->generateTypes();
+
+        static::assertStringContainsString("\n- `ArrayIterator <p>An iterator.</p>`\n", $result);
+        static::assertStringContainsString("\n- `DummyTypes|static[] <p>A collection.</p>`\n", $result);
+        static::assertStringContainsString('## `public DummyUnitEnum $enum`
+<a href="#voku-php-readme-class-properties">↑</a>
+<p>A unit enum.</p>
+', $result);
+        static::assertStringContainsString('## `public array<int, DummyTypes> $objects`
+<a href="#voku-php-readme-class-properties">↑</a>
+<p>Some objects.</p>
+', $result);
+    }
+
+    public function testClassNamesHaveNoLeadingBackslash(): void
+    {
+        $result = $this->generateTypes();
+
+        static::assertStringContainsString('## `nestedTypes(T $value, callable(Closure): DummyTypes $callback, ', $result);
+        static::assertStringContainsString(' $literal): array<string, DummyTypes<T>>|Traversable`' . "\n", $result);
+        static::assertMatchesRegularExpression('/^- `["\']a\\\\b["\']\|["\']\\\\n["\'] \$literal`$/m', $result);
+        static::assertStringContainsString("\n- `T \$value`\n", $result);
+        // only the type is changed, not the description
+        static::assertStringContainsString("\n- `callable(Closure): DummyTypes \$callback <p>Uses \\Closure.</p>`\n", $result);
+        static::assertStringContainsString("\n- `array<string, DummyTypes<T>>|Traversable`\n", $result);
+    }
+
+    public function testSignatureContainsReferencesAndVariadics(): void
+    {
+        $result = $this->generateTypes();
+
+        static::assertStringContainsString("## `references(int &\$count, string ...\$parts): list<string>`\n", $result);
+        static::assertStringContainsString('<a href="#referencesint-count-string-parts-liststring">references</a>', $result);
+        static::assertStringContainsString("## `nativeTypes(Closure \$closure, array &...\$lists): ArrayIterator`\n", $result);
+        static::assertStringContainsString("\n- `array &...\$lists`\n", $result);
+    }
+
+    // -------------------------------------------------------------------------
+    // Missing classes
+    // -------------------------------------------------------------------------
+
+    /**
+     * Without an exception the placeholders would end up in the README.
+     */
+    public function testGenerateThrowsIfNoClassWasFound(): void
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('No class found in: "' . __DIR__ . '/not_there.php"');
+
+        (new \voku\PhpReadmeHelper\GenerateApi())->generate(
+            __DIR__ . '/not_there.php',
+            __DIR__ . '/fixtures/base_types.md'
+        );
+    }
+
+    public function testGenerateThrowsOnUnknownClass(): void
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Class "voku\tests\NotThere" not found in: "' . __DIR__ . '/DummyTypes.php"');
+
+        (new \voku\PhpReadmeHelper\GenerateApi())->generate(
+            __DIR__ . '/DummyTypes.php',
+            __DIR__ . '/fixtures/base_types.md',
+            ['voku\tests\NotThere']
+        );
     }
 }

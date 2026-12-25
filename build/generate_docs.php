@@ -10,7 +10,7 @@ $readmeGenerator = new \voku\PhpReadmeHelper\GenerateApi();
 $readmeGenerator->hideTheFunctionIndex = true;
 
 $readmeGenerator->templateMethod = <<<RAW
-#### %name%
+#### `%name%`
 <a href="#voku-php-readme-class-methods">↑</a>
 %description%
 
