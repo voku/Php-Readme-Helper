@@ -362,9 +362,12 @@ RAW;
 
     private function formatParamSignature(PHPParameter $param, string $type): string
     {
-        $variable = ($param->is_passed_by_ref ? '&' : '') . ($param->is_vararg ? '...' : '') . '$' . $param->name;
+        return \ltrim($this->removeLeadingBackslashes($type) . ' ' . $this->formatVariable($param));
+    }
 
-        return \ltrim($this->removeLeadingBackslashes($type) . ' ' . $variable);
+    private function formatVariable(PHPParameter $param): string
+    {
+        return ($param->is_passed_by_ref ? '&' : '') . ($param->is_vararg ? '...' : '') . '$' . $param->name;
     }
 
     private function formatParam(PHPParameter $param, string $type): string
@@ -377,6 +380,13 @@ RAW;
 
         if ($paramString !== (string) $param->typeFromPhpDocMaybeWithComment) {
             $paramString = $this->normalizeInlineWhitespace($paramString);
+
+            // The PHPDoc usually does not mention "&" and "...".
+            $paramString = (string) \preg_replace(
+                '/^&?(?:\.\.\.)?\$' . $param->name . '(?![\w\x80-\xff])/',
+                $this->formatVariable($param),
+                $paramString
+            );
 
             if ($paramString !== '') {
                 return \trim($this->removeLeadingBackslashes($type) . ' ' . $paramString);
@@ -516,7 +526,7 @@ RAW;
     private function removeLeadingBackslashes(string $type): string
     {
         // skip quoted strings and the separators within of a class name
-        return (string) \preg_replace('/(?:\'[^\']*\'|"[^"]*")(*SKIP)(*FAIL)|(?<![\w\\\\])\\\\(?=[a-z_\x80-\xff])/i', '', $type);
+        return (string) \preg_replace('/(?:\'[^\']*\'|"[^"]*")(*SKIP)(*FAIL)|(?<![\w\\\\\x80-\xff])\\\\(?=[a-z_\x80-\xff])/i', '', $type);
     }
 
     private function normalizeInlineWhitespace(string $value): string

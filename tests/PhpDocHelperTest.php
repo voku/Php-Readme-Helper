@@ -750,6 +750,7 @@ __nothing__
         // only the type is changed, not the description
         static::assertStringContainsString("\n- `callable(Closure): DummyTypes \$callback <p>Uses \\Closure.</p>`\n", $result);
         static::assertStringContainsString("\n- `array<string, DummyTypes<T>>|Traversable`\n", $result);
+        static::assertStringContainsString("## `nonAsciiTypes(Maß\Größe \$size): void`\n", $result);
     }
 
     public function testSignatureContainsReferencesAndVariadics(): void
@@ -760,6 +761,8 @@ __nothing__
         static::assertStringContainsString('<a href="#referencesint-count-string-parts-liststring">references</a>', $result);
         static::assertStringContainsString("## `nativeTypes(Closure \$closure, array &...\$lists): ArrayIterator`\n", $result);
         static::assertStringContainsString("\n- `array &...\$lists`\n", $result);
+        // also if the PHPDoc does not mention it
+        static::assertStringContainsString("\n- `int &\$count <p>The number of matches in \$counter.</p>`\n- `string ...\$parts`\n", $result);
     }
 
     // -------------------------------------------------------------------------

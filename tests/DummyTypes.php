@@ -55,7 +55,7 @@ class DummyTypes
     }
 
     /**
-     * @param int    $count <p>The number of matches.</p>
+     * @param int    $count <p>The number of matches in $counter.</p>
      * @param string ...$parts
      *
      * @return list<string>
@@ -63,6 +63,13 @@ class DummyTypes
     public function references(&$count, ...$parts): array
     {
         return $parts;
+    }
+
+    /**
+     * @param \Maß\Größe $size
+     */
+    public function nonAsciiTypes($size): void
+    {
     }
 
     public function nativeTypes(\Closure $closure, array &...$lists): \ArrayIterator
